@@ -67,7 +67,7 @@ const App = () => {
         }, basePrice);
     };
     return (
-        <div className="Container">
+        <div className="container">
             <Ingredients
                 ingredients={INGREDIENTS}
                 currentIngredients={ingredients}
@@ -75,9 +75,11 @@ const App = () => {
                 RemoveOne={removeOneIngredient}
                 RemoveAll={removeAllIngredients}
             />
-            <div>
+            <div className="burgerWrapper">
+                <h2>Burger</h2>
                 <Burger ingredients={ingredients} />
-                <h2>Total price: {getTotalPrice()} сом</h2>
+                <div className="price">
+                    Price: {getTotalPrice()} сом</div>
             </div>
 
         </div>

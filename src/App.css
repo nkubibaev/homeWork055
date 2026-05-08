@@ -1,0 +1,95 @@
+.counter {
+  font-size: 16px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  justify-content: space-around;
+}
+
+.ingredientsWrapper {
+  width: 500px;
+  border: 4px solid black;
+  padding: 15px;
+  background: #bdbaba4f;
+}
+
+.ingredientsWrapper h2 {
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.ingredientCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ingredientInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.ingredientInfo img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border: 3px solid #666;
+  padding: 5px;
+}
+
+.ingredientName {
+  width: 80px;
+  font-size: 22px;
+}
+.ingredientName small {
+  color: #6b6375;
+}
+
+.count {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.burgerWrapper {
+  width: 500px;
+  border: 4px solid black;
+  padding: 15px;
+  background: #bdbaba4f;
+}
+
+.burgerWrapper h2 {
+  margin-top: 5px;
+}
+
+.price {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}

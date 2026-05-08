@@ -17,7 +17,7 @@ const Ingredients = ({
                          RemoveAll,
                      }: Props) => {
     return (
-        <div className="Controls">
+        <div className="ingredientsWrapper">
             <h2>Ingredients</h2>
 
             {ingredients.map(ingredient => {

@@ -16,22 +16,24 @@ const IngredientItem = ({
                             RemoveAll,
                         }: Props) => {
     return (
-        <div className="IngredientCard">
-            <img src={ingredient.image} alt={ingredient.name}/>
-            <h3>{ingredient.name}</h3>
-            <p>Price: {ingredient.price} сом</p>
-            <p>Count: {count}</p>
-            <div className="Buttons">
-                <button onClick={Add}>
-                    Add +
-                </button>
+        <div className="ingredientCard">
+            <div className="ingredientInfo" onClick={Add}>
+                <img src={ingredient.image} alt={ingredient.name}/>
+                <div className="ingredientName">
+                    {ingredient.name}<small> {ingredient.price}сом</small>
+                </div>
+            </div>
 
-                <button onClick={RemoveOne}>
-                    Delete -1
-                </button>
+            <div className="count">
+                x{count}
+            </div>
 
-                <button onClick={RemoveAll}>
-                    Delete -all
+            <div className="buttons">
+                <button className="counter" onClick={RemoveOne}>
+                    -1
+                </button>
+                <button className="counter" onClick={RemoveAll}>
+                    <i className="bi bi-trash"></i> all
                 </button>
             </div>
         </div>
