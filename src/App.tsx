@@ -6,6 +6,7 @@ import meatImage from "./assets/photo-meat.jpg";
 import cheeseImage from "./assets/photo-cheese.jpg";
 import baconImage from "./assets/photo-bacon.jpg";
 import saladImage from "./assets/photo-salad.jpg";
+import Ingredients from "./components/Ingredients.tsx";
 
 const INGREDIENTS: Ingredient[] = [
     { name: 'Salad', price: 10, image: saladImage },
@@ -24,6 +25,10 @@ const App = () => {
 
     return (
         <div className="container">
+            <Ingredients
+                ingredients={INGREDIENTS}
+                currentIngredients={ingredients}
+            />
             <Burger ingredients={ingredients} />
         </div>
     );
