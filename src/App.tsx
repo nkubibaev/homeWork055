@@ -23,13 +23,63 @@ const App = () => {
         { name: 'Bacon', count: 0 },
     ]);
 
+    const basePrice = 30
+
+    const addIngredient = (name: string) => {
+        setIngredients(prevState =>
+            prevState.map(item =>
+                item.name === name
+                    ? { ...item, count: item.count + 1 }
+                    : item
+            )
+        );
+    };
+
+    const removeOneIngredient = (name: string) => {
+        setIngredients(prevState =>
+            prevState.map(item =>
+                item.name === name && item.count > 0
+                    ? { ...item, count: item.count - 1 }
+                    : item
+            )
+        );
+    };
+
+    const removeAllIngredients = (name: string) => {
+        setIngredients(prevState =>
+            prevState.map(item =>
+                item.name === name
+                    ? { ...item, count: 0 }
+                    : item
+            )
+        );
+    };
+
+    const getTotalPrice = () => {
+        return ingredients.reduce((acc, item) => {
+            const currentIngredient = INGREDIENTS.find(
+                ingredient => ingredient.name === item.name
+            );
+
+            return currentIngredient
+                ? acc + currentIngredient.price * item.count
+                : acc;
+        }, basePrice);
+    };
     return (
-        <div className="container">
+        <div className="Container">
             <Ingredients
                 ingredients={INGREDIENTS}
                 currentIngredients={ingredients}
+                Add={addIngredient}
+                RemoveOne={removeOneIngredient}
+                RemoveAll={removeAllIngredients}
             />
-            <Burger ingredients={ingredients} />
+            <div>
+                <Burger ingredients={ingredients} />
+                <h2>Total price: {getTotalPrice()} сом</h2>
+            </div>
+
         </div>
     );
 };
